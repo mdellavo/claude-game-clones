@@ -96,7 +96,7 @@ Terraform state is kept locally in `infra/leaderboard/terraform.tfstate` and is 
 
 ## Changelog
 
-[`CHANGELOG.md`](CHANGELOG.md) lists every commit by date. `.github/workflows/changelog.yml` regenerates it with `scripts/changelog.sh` on every push to `main`, so don't edit it by hand. Each game also has its own changelog, written by `node tools/changelog.mjs` and shown in its `⋯` menu.
+[`CHANGELOG.md`](CHANGELOG.md) lists notable changes by date. It's written by hand: add a bullet under the date when you make a notable change. Each game also has its own changelog, written by `node tools/changelog.mjs` and shown in its `⋯` menu.
 
 ## Model credits
 
