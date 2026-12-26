@@ -2,7 +2,7 @@
 
 **Play them all at [mdellavo.github.io/claude-game-clones](https://mdellavo.github.io/claude-game-clones/)**, a launcher page with a tile for every game.
 
-Browser games, mostly remakes of classics, one per subdirectory. Every game was built by Claude Code, and the Prompt column quotes what was asked for in the request that started it, plus any follow-ups that changed the design. Setup instructions in the requests, like making a new subdirectory, using WebGL or publishing the result, are left out. They all play on a phone as well as a desktop: tap the claude.ai link, and each game brings up its own on-screen controls.
+Browser games, mostly remakes of classics, one per subdirectory. Every game was built by Claude Code, and the Prompt column quotes what was asked for in the request that started it, plus any follow-ups that changed the design. Setup instructions in the requests, like making a new subdirectory, using WebGL or publishing the result, are left out. They all play on a phone as well as a desktop: each game brings up its own on-screen controls on a touch screen.
 
 | Game | Description | Prompt | Screenshots |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ node tools/build-site.mjs && python3 -m http.server 8080 -d _site
 
 ## On a phone
 
-Every game detects a touch screen and shows controls to match: a thumbstick and action buttons for the 3D games, a D-pad and A/B buttons for the NES-style ones, and a camera pad for X-COM's battlescape. The published claude.ai versions are the easiest way to play on a phone. To play a local copy, serve it as above and open the address on your phone over the same network.
+Every game detects a touch screen and shows controls to match: a thumbstick and action buttons for the 3D games, a D-pad and A/B buttons for the NES-style ones, and a camera pad for X-COM's battlescape. The GitHub Pages launcher is the easiest way to play on a phone. To play a local copy, serve it as above and open the address on your phone over the same network.
 
 ## Leaderboard
 
@@ -93,6 +93,10 @@ grep -rlE --include='*.html' --include='*.js' --exclude-dir=node_modules --exclu
 Pushing to `main` then rebuilds the GitHub Pages site with the leaderboard on. The claude.ai artifacts are separate copies and need republishing to pick it up; for Radio Rally 3D run `node radio-rally-3d/tools/build-artifact.mjs` first.
 
 Terraform state is kept locally in `infra/leaderboard/terraform.tfstate` and is gitignored, so keep that file if you want to change or remove the deployment later. `terraform destroy` with the same `-var` removes everything, including the stored scores.
+
+## Changelog
+
+[`CHANGELOG.md`](CHANGELOG.md) lists notable changes by date. It's written by hand: add a bullet under the date when you make a notable change. Each game also has its own changelog, written by `node tools/changelog.mjs` and shown in its `⋯` menu.
 
 ## Model credits
 

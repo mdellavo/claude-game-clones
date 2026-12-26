@@ -12,17 +12,19 @@ Each game was written from a single prompt, quoted in the README's Prompt column
 
 ```
 <game>/index.html     the game page
-<game>/models/        Poly Pizza models as base64 JS modules (xcom and zelda keep them under public/)
+<game>/models/        Poly Pizza models as base64 JS modules (xcom keeps them under public/; zelda has none)
 <game>/CHANGELOG.md   generated from git history (xcom and zelda: public/CHANGELOG.md)
 <game>/CREDITS.md     generated list of the game's models and their authors (xcom and zelda: public/)
 screenshots/          <game>-1.jpg, -2.jpg, -3.jpg — used by the README table
 README.md             one table row per game: name, description, prompt, screenshots
 index.html            launcher page for GitHub Pages; builds its tiles from the README table at runtime,
                       and index.html#<folder> opens a single game's page instead of the grid
-tools/changelog.mjs   regenerates every CHANGELOG.md from git log
+tools/changelog.mjs   regenerates every per-game CHANGELOG.md from git log
 tools/credits.mjs     regenerates every CREDITS.md from the model files and tools/model-credits.json
 tools/build-site.mjs  assembles _site/ (launcher + every game, Vite games built) for Pages
-.github/workflows/    pages.yml runs the build and deploys _site/ on push to main
+infra/leaderboard/    Terraform + Lambda handler for the shared online leaderboard
+CHANGELOG.md          repo-wide changelog of notable changes by date, maintained by hand
+.github/workflows/    pages.yml builds and deploys _site/ on push to main
 ```
 
 Every 3D game also loads `models/*.js`: Poly Pizza GLBs wrapped as base64 modules
@@ -82,6 +84,10 @@ are visible and that nothing scrolls sideways.
 
 ## Changelogs
 
+The root `CHANGELOG.md` is maintained by hand. For a notable change, add a bullet under today's
+date (`## YYYY-MM-DD`, newest first; add the heading if it's missing): a plain past-tense sentence
+naming the game, with no commit hash and no trailing period.
+
 Each game shows its `CHANGELOG.md` from the devkit menu (the `⋯` button, next to Fullscreen, FPS
 counter and Debug log), or from `DBG.changelog(true)` in the console. The file is fetched relative to the
 page, so it must ship alongside it. Run `node tools/changelog.mjs` after committing a change and
@@ -109,7 +115,15 @@ There is no test suite. Games are checked by driving them in headless Chrome wit
 `playwright-core` (installed in a scratch directory, pointed at the installed Google Chrome),
 tapping through to gameplay and taking screenshots. Emulate a phone with
 `{ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }`.
-`radio-rally-3d/tools/` and `xcom/tools/` also have headless simulation scripts.
+Scripted checks (Node 20+; run `npm ci` in the folder first):
+
+```sh
+node tools/build-site.mjs                 # full Pages build; must finish "Built N games"
+cd zelda && npm run validate              # map reachability
+cd radio-rally-3d && npm run validate     # track geometry (tools/sim-race.mjs simulates a race)
+cd xcom && npm run sim                    # headless battle simulations
+node tools/changelog.mjs && node tools/credits.mjs   # regenerate; then check git diff
+```
 
 Watch for: JavaScript errors on load, a start button that leads to gameplay, the HUD updating,
 and the player surviving a crash or wipeout without getting stuck.
@@ -151,3 +165,11 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 ```
 
 Commit and push only when asked.
+
+## Safety
+
+- Never commit secrets. AWS credentials stay in the environment; `terraform.tfvars`,
+  `*.tfstate` and `.terraform/` are gitignored and must stay that way.
+- `LB_URL` in the games is a public endpoint, not a secret, but don't point it at a deployment
+  you don't own.
+- Don't edit generated files by hand: the per-game `CHANGELOG.md` and `CREDITS.md` files.
