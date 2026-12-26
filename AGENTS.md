@@ -115,7 +115,7 @@ There is no test suite. Games are checked by driving them in headless Chrome wit
 `playwright-core` (installed in a scratch directory, pointed at the installed Google Chrome),
 tapping through to gameplay and taking screenshots. Emulate a phone with
 `{ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }`.
-Scripted checks (Node 20+; run `npm ci` in the folder first):
+Scripted checks (Node 22.12+; run `npm ci` in the folder first):
 
 ```sh
 node tools/build-site.mjs                 # full Pages build; must finish "Built N games"
