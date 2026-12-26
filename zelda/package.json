@@ -7,7 +7,7 @@
     "preview": "vite preview",
     "validate": "node scripts/validate-maps.js"
   },
-  "license": "ISC",
+  "license": "GPL-3.0-or-later",
   "dependencies": {
     "three": "^0.186.0"
   },

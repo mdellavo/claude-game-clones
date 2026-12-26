@@ -150,3 +150,7 @@ The CC0 models come from Quaternius (characters, monsters, vehicles, spaceships,
 - hackeysack game
 - 2.5 dog fight game
 - isometric contra shooter 
+
+## License
+
+The code is licensed under the GNU General Public License v3.0 or later; see [LICENSE](LICENSE). Third-party art, models and audio keep their own licenses, as credited above.

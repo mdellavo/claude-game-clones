@@ -5,6 +5,7 @@ Notable changes by date. Add an entry under the date when you make a notable cha
 ## 2026-12-26
 
 - Refreshed the README and AGENTS.md and added this hand-written changelog
+- Licensed the project under the GNU General Public License v3.0 or later
 
 ## 2026-11-06
 
