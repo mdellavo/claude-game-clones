@@ -6,6 +6,9 @@ Notable changes by date. Add an entry under the date when you make a notable cha
 
 - Refreshed the README and AGENTS.md and added this hand-written changelog
 - Licensed the project under the GNU General Public License v3.0 or later
+- Upgraded Vite to 8 in X-COM and Zelda, clearing their npm audit findings
+- Moved the Pages workflow to current GitHub Actions versions and Node 26
+- Added Dependabot for GitHub Actions, the npm games and the leaderboard's Terraform
 
 ## 2026-11-06
 
